@@ -1,0 +1,8 @@
+SOURCE = \
+solverSetup/solverSetup.C \
+CoNum/CoNum.C \
+timeLoop/timeLoop.C \
+convectionDiffusionEqn/convectionDiffusionEqn.C \
+temperatureEqn/temperatureEqn.C \
+
+# sources
