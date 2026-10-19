@@ -1,0 +1,67 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2112                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0]; // m/s
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    inlet
+    {
+        type            codedFixedValue;
+        value           uniform (0 0 0);
+        name            parabolicInlet;
+        
+        code
+        #{
+            const fvPatch& p = this->patch();
+            const vectorField& Cf = p.Cf();
+            vectorField& field = *this;
+            
+            scalar U0 = 1.0; // Mean velocity
+            scalar h = 0.4;  // Inlet height
+            
+            forAll(Cf, faceI)
+            {
+                scalar y = Cf[faceI].y();
+                
+                // The exam equation translated to C++
+                scalar u = (3.0 * U0 / 2.0) * (4.0 * y / h - 4.0 * y * y / (h * h));
+                
+                field[faceI] = vector(u, 0.0, 0.0);
+            }
+        #};
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    bottomWall
+    {
+        type            noSlip;
+    }
+    topWall
+    {
+        type            noSlip;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}
+
+// ************************************************************************* //

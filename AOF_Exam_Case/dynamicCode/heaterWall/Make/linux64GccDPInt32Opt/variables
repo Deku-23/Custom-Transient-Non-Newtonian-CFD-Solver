@@ -1,0 +1,1 @@
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libheaterWall_b7e370c2ebb49038ee8b4088e66443458c11c08d

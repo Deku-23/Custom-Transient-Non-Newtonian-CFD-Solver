@@ -1,0 +1,109 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+scale   1;
+
+// Define the exact coordinates from Figure 1
+vertices
+(
+    // Front plane (Z = 0)
+    (0.0 0.0 0.0) // 0: Bottom-left (inlet)
+    (0.7 0.0 0.0) // 1: Bottom-middle (start of slant)
+    (1.0 0.0 0.0) // 2: Bottom-right (outlet)
+    (1.0 0.2 0.0) // 3: Top-right (outlet)
+    (0.7 0.4 0.0) // 4: Top-middle (start of slant)
+    (0.0 0.4 0.0) // 5: Top-left (inlet)
+
+    // Back plane (Z = 0.1)
+    (0.0 0.0 0.1) // 6: Bottom-left (inlet)
+    (0.7 0.0 0.1) // 7: Bottom-middle (start of slant)
+    (1.0 0.0 0.1) // 8: Bottom-right (outlet)
+    (1.0 0.2 0.1) // 9: Top-right (outlet)
+    (0.7 0.4 0.1) // 10: Top-middle (start of slant)
+    (0.0 0.4 0.1) // 11: Top-left (inlet)
+);
+
+blocks
+(
+    // Block 1: The 0.7m straight rectangular section
+    // 70 cells in X, 40 cells in Y, 1 cell in Z
+    hex (0 1 4 5 6 7 10 11) (140 80 1) simpleGrading (1 
+    (
+        (0.2 0.3 4)
+        (0.6 0.4 1)
+        (0.2 0.3 0.25)
+    )
+      1)
+
+    // Block 2: The 0.3m slanted trapezoidal section
+    // 30 cells in X, 40 cells in Y (must match block 1!), 1 cell in Z
+    hex (1 2 3 4 7 8 9 10) (60 80 1) simpleGrading (1 (
+        (0.2 0.3 4)
+        (0.6 0.4 1)
+        (0.2 0.3 0.25)
+
+    ) 1)
+);
+
+edges
+(
+);
+
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (0 5 11 6)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+            (2 8 9 3)
+        );
+    }
+    bottomWall
+    {
+        type wall;
+        faces
+        (
+            (0 1 7 6)
+            (1 2 8 7)
+        );
+    }
+    topWall
+    {
+        type wall;
+        faces
+        (
+            (5 4 10 11)
+            (4 3 9 10)
+        );
+    }
+    frontAndBack
+    {
+        type empty; // Essential for 2D simulation
+        faces
+        (
+            (0 1 4 5)
+            (1 2 3 4)
+            (6 11 10 7)
+            (7 10 9 8)
+        );
+    }
+);
+
+mergePatchPairs
+(
+);

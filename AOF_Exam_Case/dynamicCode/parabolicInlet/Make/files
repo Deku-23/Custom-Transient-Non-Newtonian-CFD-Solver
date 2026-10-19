@@ -1,0 +1,6 @@
+/* dynamicCode:
+ * SHA1 = 9d95f478b9306b22c0e4babff0cac4d942e01757
+ */
+fixedValueFvPatchFieldTemplate.C
+
+LIB = $(PWD)/../platforms/$(WM_OPTIONS)/lib/libparabolicInlet_9d95f478b9306b22c0e4babff0cac4d942e01757

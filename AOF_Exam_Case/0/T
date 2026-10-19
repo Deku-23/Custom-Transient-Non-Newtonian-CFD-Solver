@@ -1,0 +1,78 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2112                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      T;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 1 0 0 0];
+
+internalField   uniform 300;
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform 300;
+    }
+    outlet
+    {
+        type            zeroGradient;
+    }
+    bottomWall
+    {
+        type            codedMixed;
+        refValue        uniform 300;
+        refGradient     uniform 0;
+        valueFraction   uniform 0;
+        name            heaterWall;
+        
+        code
+        #{
+            const fvPatch& p = this->patch();
+            const vectorField& Cf = p.Cf();
+            
+            scalarField& vFrac = this->valueFraction();
+            scalarField& refV = this->refValue();
+            scalarField& refG = this->refGrad();
+
+            scalar L_heater = 0.1;
+            scalar T_heater = 400.0;
+
+            forAll(Cf, faceI)
+            {
+                scalar x = Cf[faceI].x();
+                scalar f_x = Foam::sin(Foam::constant::mathematical::pi * x / L_heater);
+
+                if (f_x > 0.0)
+                {
+                    vFrac[faceI] = 1.0;
+                    refV[faceI] = T_heater;
+                }
+                else
+                {
+                    vFrac[faceI] = 0.0;
+                    refG[faceI] = 0.0;
+                }
+            }
+        #};
+    }
+    topWall
+    {
+        type            zeroGradient;
+    }
+    frontAndBack
+    {
+        type            empty;
+    }
+}

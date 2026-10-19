@@ -1,0 +1,29 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2112                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+nu              1e-5;
+alpha           1.4e-5;
+
+transportModel  Viscosity_Model;
+
+Viscosity_ModelCoeffs
+{
+    tau0        1.0;
+    nuRef       0.01;
+    Tref        300.0;
+    nuDot       5e-5;
+    gammaMin    1e-6;
+    nuMax       1.0;
+}
+// ************************************************************************* //

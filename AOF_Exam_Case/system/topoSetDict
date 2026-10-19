@@ -1,0 +1,19 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+
+actions
+(
+    {
+        name    sectionA;
+        type    faceSet;
+        action  new;
+        source  boxToFace;
+        box     (0.69 -1 -1) (0.71 1 1); // Very thin box at X = 0.7m
+    }
+    {
+        name    sectionA;
+        type    faceZoneSet;
+        action  new;
+        source  setToFaceZone;
+        faceSet sectionA;
+    }
+);
